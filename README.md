@@ -1,6 +1,6 @@
-# Full-Stack Authentication Boilerplate
+# Flatx Farm
 
-Production-ready authentication system with **NestJS** backend and **Next.js** frontend.
+Flatx Farm - Full-stack authentication application
 
 ## Features
 
@@ -74,8 +74,8 @@ Production-ready authentication system with **NestJS** backend and **Next.js** f
 
 ```bash
 # Clone and install
-git clone https://github.com/your-username/FULL-MERN-AUTH-Boilerplate.git
-cd FULL-MERN-AUTH-Boilerplate
+git clone https://github.com/your-username/flatx-farm.git
+cd flatx-farm
 npm install
 
 # Start with Docker (recommended)

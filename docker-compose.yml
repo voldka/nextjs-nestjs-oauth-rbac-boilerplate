@@ -1,14 +1,14 @@
 services:
   mongodb:
     image: mongo:7
-    container_name: authboiler-mongodb
+    container_name: flatx-farm-mongodb
     restart: unless-stopped
     ports:
       - '27017:27017'
     volumes:
       - mongo-data:/data/db
     environment:
-      MONGO_INITDB_DATABASE: authboiler
+      MONGO_INITDB_DATABASE: flatx_farm
     healthcheck:
       test: ['CMD', 'mongosh', '--eval', "db.adminCommand('ping')"]
       interval: 10s
@@ -21,7 +21,7 @@ services:
     build:
       context: ./backend
       target: development
-    container_name: authboiler-backend
+    container_name: flatx-farm-backend
     restart: unless-stopped
     ports:
       - '5000:5000'
@@ -30,7 +30,7 @@ services:
       - /app/node_modules
     environment:
       NODE_ENV: development
-      MONGO_URI: mongodb://mongodb:27017/authboiler
+      MONGO_URI: mongodb://mongodb:27017/flatx_farm
       BACKEND_URL: http://backend:5000
       CLIENT_URL: http://localhost:3000
     depends_on:
@@ -49,7 +49,7 @@ services:
     build:
       context: ./frontend
       target: development
-    container_name: authboiler-frontend
+    container_name: flatx-farm-frontend
     restart: unless-stopped
     ports:
       - '3000:3000'

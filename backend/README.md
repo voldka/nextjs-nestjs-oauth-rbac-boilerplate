@@ -1,4 +1,4 @@
-# Backend
+# Flatx Farm - Backend API
 
 NestJS 11 API with MongoDB, authentication, and role-based access control.
 

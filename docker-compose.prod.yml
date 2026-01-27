@@ -1,14 +1,14 @@
 services:
   mongodb:
     image: mongo:7
-    container_name: authboiler-mongodb-prod
+    container_name: flatx-farm-mongodb-prod
     restart: unless-stopped
     ports:
       - '27017:27017'
     volumes:
       - mongo-data-prod:/data/db
     environment:
-      MONGO_INITDB_DATABASE: authboiler
+      MONGO_INITDB_DATABASE: flatx_farm
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_USERNAME:-admin}
       MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:-changeme}
     healthcheck:
@@ -31,13 +31,13 @@ services:
     build:
       context: ./backend
       target: production
-    container_name: authboiler-backend-prod
+    container_name: flatx-farm-backend-prod
     restart: unless-stopped
     expose:
       - '5000'
     environment:
       NODE_ENV: production
-      MONGO_URI: mongodb://${MONGO_USERNAME:-admin}:${MONGO_PASSWORD:-changeme}@mongodb:27017/authboiler?authSource=admin
+      MONGO_URI: mongodb://${MONGO_USERNAME:-admin}:${MONGO_PASSWORD:-changeme}@mongodb:27017/flatx_farm?authSource=admin
       BACKEND_URL: http://backend:5000
       CLIENT_URL: ${CLIENT_URL:-https://yourdomain.com}
     depends_on:
@@ -64,7 +64,7 @@ services:
     build:
       context: ./frontend
       target: production
-    container_name: authboiler-frontend-prod
+    container_name: flatx-farm-frontend-prod
     restart: unless-stopped
     expose:
       - '3000'
@@ -94,7 +94,7 @@ services:
   nginx:
     build:
       context: ./nginx
-    container_name: authboiler-nginx-prod
+    container_name: flatx-farm-nginx-prod
     restart: unless-stopped
     ports:
       - '80:80'
@@ -129,7 +129,7 @@ services:
 
   certbot:
     image: certbot/certbot:latest
-    container_name: authboiler-certbot-prod
+    container_name: flatx-farm-certbot-prod
     restart: unless-stopped
     volumes:
       - certbot-webroot:/var/www/certbot

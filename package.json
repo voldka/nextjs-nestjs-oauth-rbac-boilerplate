@@ -1,7 +1,7 @@
 {
-  "name": "full-mern-auth-boilerplate",
+  "name": "flatx-farm",
   "version": "1.0.0",
-  "description": "Full-stack MERN authentication boilerplate with NestJS backend and Next.js frontend",
+  "description": "Flatx Farm - Full-stack authentication application",
   "private": true,
   "type": "module",
   "workspaces": [

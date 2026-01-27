@@ -1,4 +1,4 @@
-# Frontend
+# Flatx Farm - Frontend
 
 Next.js 16 application with React 19, TypeScript, and Tailwind CSS.
 

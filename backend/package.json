@@ -1,8 +1,8 @@
 {
-  "name": "backend",
+  "name": "flatx-farm-backend",
   "version": "0.0.1",
-  "description": "",
-  "author": "",
+  "description": "Flatx Farm Backend API",
+  "author": "TaiLM11",
   "private": true,
   "license": "UNLICENSED",
   "scripts": {
