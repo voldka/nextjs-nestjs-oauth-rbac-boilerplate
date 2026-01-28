@@ -1,1 +1,6 @@
-npx --no -- commitlint --edit $1
+#!/bin/sh
+if ! grep -qE "^[0-9]{8} - .+$" "$1"; then
+  echo "Error: Commit message must follow format 'YYYYMMDD - message'"
+  echo "Example: $(date +%Y%m%d) - Your message here"
+  exit 1
+fi
